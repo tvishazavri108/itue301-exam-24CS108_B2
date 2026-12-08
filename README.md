@@ -86,7 +86,7 @@ Measured with `npm run build` (`vite build`) before and after splitting `DoctorP
 | Build Variant | Main JS Bundle (`index-*.js`) | Separate `DoctorPanel` Chunk | Notes |
 | --- | --- | --- | --- |
 | Before `React.lazy` (eager import) | 277.25 kB (gzip: 87.54 kB) | None (bundled in main chunk) | 50 modules transformed |
-| After `React.lazy` + `Suspense` | 277.54 kB (gzip: 87.74 kB) | `DoctorPanel-B8yoYiwR.js` — 1.13 kB (gzip: 0.65 kB) | 51 modules transformed; `DoctorPanel` only downloads when `/doctor` is visited |
+| After `React.lazy` + `Suspense` | 282.14 kB (gzip: 88.80 kB) | `DoctorPanel-DScrN21Y.js` — 1.46 kB (gzip: 0.66 kB) | 51 modules transformed; `DoctorPanel` only downloads when `/doctor` is visited |
 
 ---
 

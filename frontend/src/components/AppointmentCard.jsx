@@ -34,31 +34,36 @@ export default function AppointmentCard({
 
   return (
     <div className="appointment-card">
-      <div className="appointment-card-header">
-        <span className="appointment-no">{appointmentNo}</span>
-        <div className="badges-row">
-          {visitType === 'video' && <span className="video-tag">VIDEO</span>}
-          <span className="status-pill" style={pillStyle}>
-            {status}
-          </span>
+      <div>
+        <div className="appointment-card-header">
+          <span className="appointment-no">{appointmentNo}</span>
+          <div className="badges-row">
+            {visitType === 'video' && <span className="video-tag">VIDEO</span>}
+            <span className="status-pill" style={pillStyle}>
+              {status}
+            </span>
+          </div>
         </div>
-      </div>
 
-      <div className="appointment-meta">
-        <div>
-          <strong>Doctor:</strong> {doctorName}
-        </div>
-        <div>
-          <strong>Date:</strong> {formatDateDDMMYYYY(date)}
-        </div>
-        <div>
-          <strong>Time Slot:</strong> {timeSlot}
-        </div>
-        <div>
-          <strong>Visit Type:</strong> {visitType}
-        </div>
-        <div>
-          <strong>Fee:</strong> ₹{fee}
+        <h3 className="appointment-doctor-title">{doctorName}</h3>
+
+        <div className="appointment-meta">
+          <div className="meta-row">
+            <span className="meta-key">Date</span>
+            <span className="meta-val">{formatDateDDMMYYYY(date)}</span>
+          </div>
+          <div className="meta-row">
+            <span className="meta-key">Time Slot</span>
+            <span className="meta-val">{timeSlot}</span>
+          </div>
+          <div className="meta-row">
+            <span className="meta-key">Visit Type</span>
+            <span className="meta-val">{visitType}</span>
+          </div>
+          <div className="meta-row">
+            <span className="meta-key">Consultation Fee</span>
+            <span className="meta-val">₹{fee}</span>
+          </div>
         </div>
       </div>
 
@@ -68,7 +73,7 @@ export default function AppointmentCard({
           className="btn btn-danger"
           onClick={() => onCancel(appointmentNo)}
         >
-          Cancel
+          Cancel Appointment
         </button>
       )}
     </div>
