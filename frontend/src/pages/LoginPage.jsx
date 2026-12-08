@@ -1,0 +1,164 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { apiRequest } from '../api/client';
+import { useAuth } from '../context/AuthContext';
+
+export default function LoginPage() {
+  const [mode, setMode] = useState('login');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
+
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError('');
+    setSuccessMsg('');
+    setLoading(true);
+
+    try {
+      if (mode === 'login') {
+        const data = await apiRequest('/auth/login', {
+          method: 'POST',
+          body: { email, password },
+        });
+        login(data.user, data.token);
+        navigate(data.user?.role === 'doctor' ? '/doctor' : '/my-appointments');
+      } else {
+        await apiRequest('/auth/register', {
+          method: 'POST',
+          body: { name, email, phone, password },
+        });
+        setSuccessMsg('Registration successful! Please sign in with your credentials.');
+        setMode('login');
+        setPassword('');
+      }
+    } catch (err) {
+      setError(err.message || 'Authentication failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="card auth-card">
+      <div className="tab-group">
+        <button
+          type="button"
+          className={`tab-btn ${mode === 'login' ? 'active' : ''}`}
+          onClick={() => {
+            setMode('login');
+            setError('');
+          }}
+        >
+          Patient / Doctor Login
+        </button>
+        <button
+          type="button"
+          className={`tab-btn ${mode === 'register' ? 'active' : ''}`}
+          onClick={() => {
+            setMode('register');
+            setError('');
+            setSuccessMsg('');
+          }}
+        >
+          Register Patient
+        </button>
+      </div>
+
+      <h1 className="page-title" style={{ marginBottom: '1rem' }}>
+        {mode === 'login' ? 'Sign in to MediSlot' : 'Create Patient Account'}
+      </h1>
+
+      {error && <div className="alert alert-error">{error}</div>}
+      {successMsg && <div className="alert alert-success">{successMsg}</div>}
+
+      <form onSubmit={handleSubmit}>
+        {mode === 'register' && (
+          <>
+            <div className="form-group">
+              <label htmlFor="name" className="form-label">
+                Full Name
+              </label>
+              <input
+                id="name"
+                type="text"
+                className="form-control"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g. Aarav Patel"
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="phone" className="form-label">
+                Phone (10 digits)
+              </label>
+              <input
+                id="phone"
+                type="tel"
+                className="form-control"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="9876543210"
+                pattern="\d{10}"
+                required
+              />
+            </div>
+          </>
+        )}
+
+        <div className="form-group">
+          <label htmlFor="email" className="form-label">
+            Email Address
+          </label>
+          <input
+            id="email"
+            type="email"
+            className="form-control"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="password" className="form-label">
+            Password
+          </label>
+          <input
+            id="password"
+            type="password"
+            className="form-control"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Minimum 6 characters"
+            minLength={6}
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          className="btn btn-primary"
+          style={{ width: '100%' }}
+          disabled={loading}
+        >
+          {loading
+            ? 'Please wait…'
+            : mode === 'login'
+              ? 'Login'
+              : 'Create Account'}
+        </button>
+      </form>
+    </div>
+  );
+}
